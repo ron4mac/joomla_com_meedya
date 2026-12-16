@@ -1,10 +1,15 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "com_meedya",
-  "version": "1.5.5",
+  "version": "1.6.1",
   "description": "Meedya Gallery",
   "license": "GPL-3.0+",
   "assets": [
+    {
+      "name": "com_meedya.css.admin",
+      "type": "style",
+      "uri": "com_meedya/meedya.css"
+    },
     {
       "name": "com_meedya.common",
       "type": "script",
@@ -95,6 +100,16 @@
       "name": "com_meedya.css.uplodr",
       "type": "style",
       "uri": "com_meedya/uplodr.css"
+    },
+    {
+      "name": "com_meedya.css.fb4",
+      "type": "style",
+      "uri": "https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css"
+    },
+    {
+      "name": "com_meedya.fb4",
+      "type": "script",
+      "uri": "https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"
     },
     {
       "name": "com_meedya.css.pell",

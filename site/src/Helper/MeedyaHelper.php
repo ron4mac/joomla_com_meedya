@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2023-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 namespace RJCreations\Component\Meedya\Site\Helper;
 
@@ -31,8 +31,7 @@ abstract class MeedyaHelper
 			'm' => 'com_meedya.meedya',
 			'M' => 'com_meedya.manage',
 			'f' => 'vendor/fancybox/3.5.7/jquery.fancybox',
-			// NOTE: the v4 fancybox code wrapper has to be removed for it to work here
-			'F' => 'vendor/fancybox/4.0.27/fancybox.umd',
+			'F' => 'com_meedya.fb4',
 			'r' => 'com_meedya.rating',
 			'b' => 'com_meedya.my_bb',
 			'a' => 'com_meedya.itm_dand',
@@ -60,7 +59,7 @@ abstract class MeedyaHelper
 			'm' => 'css/meedya',
 			'M' => 'com_meedya.css.manage',
 			'f' => 'vendor/fancybox/3.5.7/jquery.fancybox',
-			'F' => 'vendor/fancybox/4.0.27/fancybox',
+			'F' => 'com_meedya.css.fb4',
 			'r' => 'css/rating',
 			'U' => 'com_meedya.css.uplodr',
 			'p' => 'com_meedya.css.pell',

@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2023-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 namespace RJCreations\Component\Meedya\Site\Model;
 
@@ -13,6 +13,8 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\DatabaseDriver;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\User\UserFactoryInterface;
+use RJCreations\Library\RJUserCom;
 use RJCreations\Component\Meedya\Site\Helper\MeedyaHelper;
 
 class PublicModel extends ListModel
@@ -29,8 +31,7 @@ class PublicModel extends ListModel
 	{
 	//	$dbFile = '/meedya.db3';
 		$this->app = Factory::getApplication();
-		$result = $this->app->triggerEvent('onRjuserDatapath');
-		$this->sdp = trim($result[0] ?? 'userstor');
+		$this->sdp = RJUserCom::getStorageBase();
 		$this->full_gallery = $this->app->getParams()->get('full_gallery', 0);
 		$this->scanForDbs($this->sdp);
 	//	var_dump($this->pubalbs);
@@ -246,7 +247,8 @@ class PublicModel extends ListModel
 		$owner = '';
 		switch ($own[0]) {
 			case '@':
-				$user = $this->app->getIdentity(substr($own,1));
+				$userFactory = Factory::getContainer()->get(UserFactoryInterface::class);
+				$user = $userFactory->loadUserById(substr($own,1));
 				$owner = $user->name;
 				break;
 			case '_':

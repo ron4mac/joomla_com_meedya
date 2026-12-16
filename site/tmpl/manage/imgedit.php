@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.5.5
+* @since		1.6.1
 */
 /** @var \RJCreations\Component\Meedya\Site\View\Manage\HtmlView $this */
 defined('_JEXEC') or die;
@@ -14,10 +14,8 @@ use Joomla\CMS\HTML\HTMLHelper;
 use RJCreations\Component\Meedya\Site\Helper\HtmlMeedya;
 use RJCreations\Component\Meedya\Site\Helper\MeedyaHelper;
 
-//MeedyaHelper::addStyle(['manage',['vendor/tags/'=>'jquery.tagsinput']]);
 MeedyaHelper::oneStyle('Mt');
-//MeedyaHelper::addScript(['common','manage',['vendor/tags/'=>'jquery.tagsinput']]);
-HTMLHelper::_('jquery.framework');
+//HTMLHelper::_('jquery.framework');
 MeedyaHelper::oneScript('Mte');
 
 //echo'<pre>';var_dump($this->iids);echo'</pre>';

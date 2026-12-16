@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2023-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 namespace RJCreations\Component\Meedya\Site\View\Public;
 
@@ -29,12 +29,14 @@ class HtmlView extends MeedyaView
 	protected $pgid;
 	protected $aid;
 	protected $ownername;
+	protected $fulv;
 
 	public function __construct ($config = [])
 	{
 		if (RJC_DBUG) { MeedyaHelper::log('MeedyaViewPublic'); }
 		parent::__construct($config);
 		$this->pgid = $this->app->input->get('pgid','','cmd');
+		$this->fulv = $this->params->get('full_gallery', 0);
 	}
 
 	public function display ($tpl=null): void
@@ -70,7 +72,7 @@ class HtmlView extends MeedyaView
 				$this->params->set('owner', $this->ownername);
 				break;
 			default:
-				if ($this->params->get('full_gallery', 0)) {
+				if ($this->fulv) {
 					$tpl = $this->pgid ? 'fuser' : 'full';
 					$this->items = $this->pgid ? $m->getAlbums() : $m->getItems();
 				} else {

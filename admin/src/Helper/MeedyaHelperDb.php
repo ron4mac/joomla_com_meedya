@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 namespace RJCreations\Component\Meedya\Administrator\Helper;
 
@@ -66,10 +66,10 @@ abstract class MeedyaHelperDb
 		$imgFils = self::storedFiles($udbPath.'/img/', $files);
 		$medFils = self::storedFiles($udbPath.'/med/', $files);
 		$thmFils = self::storedFiles($udbPath.'/thm/', $files);
-	//	$imgFils = array_diff($imgFils, $files);
+		$imgFils = array_diff($imgFils, $files);
 //		foreach
-	//	$medFils = array_diff($medFils, $files);
-	//	$thmFils = array_diff($thmFils, $files);
+		$medFils = array_diff($medFils, $files);
+		$thmFils = array_diff($thmFils, $files);
 
 		echo'<xmp>';var_dump($files,$imgFils,$medFils,$thmFils);echo'</xmp>';jexit();
 	}

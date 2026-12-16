@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 defined('_JEXEC') or die;
 
@@ -13,9 +13,9 @@ use Joomla\CMS\HTML\HTMLHelper;
 use RJCreations\Component\Meedya\Administrator\Helper\Html\Mygrid;
 use RJCreations\Component\Meedya\Administrator\Helper\MeedyaAdminHelper;
 
-HTMLHelper::_('behavior.multiselect');
-
-//var_dump('vdf',$this);jexit();
+$wa = $this->getDocument()->getWebAssetManager();
+$wa->useStyle('com_meedya.css.admin')
+	->useScript('multiselect');
 
 $listOrder	= $this->state('list.ordering');
 $listDirn	= $this->state('list.direction');

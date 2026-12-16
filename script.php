@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 defined('_JEXEC') or die;
 
@@ -28,7 +28,9 @@ class com_meedyaInstallerScript extends InstallerScript
 		'components/com_meedya/helpers',
 		'components/com_meedya/layouts/search',
 		'administrator/components/com_meedya/forms',
-		'administrator/components/com_meedya/models'];
+		'administrator/components/com_meedya/fields',
+		'administrator/components/com_meedya/models',
+		'administrator/components/com_meedya/static'];
 	protected $deleteFiles = [
 		'components/com_meedya/controller.php',
 		'components/com_meedya/controller.raw.php',

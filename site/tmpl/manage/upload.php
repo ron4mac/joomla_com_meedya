@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.5.8
+* @since		1.6.1
 */
 /** @var \RJCreations\Component\Meedya\Site\View\Manage\HtmlView $this */
 defined('_JEXEC') or die;
@@ -17,8 +17,6 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Layout\LayoutHelper;
 use RJCreations\Component\Meedya\Site\Helper\HtmlMeedya;
 use RJCreations\Component\Meedya\Site\Helper\MeedyaHelper;
-
-HTMLHelper::addIncludePath(JPATH_SITE.'/components/com_meedya/helpers');
 
 // build and add javascript options
 $h5opts = [
@@ -37,7 +35,7 @@ $h5opts = [
 $this->jDoc->addScriptOptions('H5uOpts', $h5opts);
 
 // add stylesheets and javascript
-HTMLHelper::_('jquery.framework');
+//HTMLHelper::_('jquery.framework');
 MeedyaHelper::oneStyle('gMUt');
 MeedyaHelper::oneScript('MuUtb');
 
@@ -71,7 +69,7 @@ if ($this->uplodr == 'UL')
 	};
 ';
 
-$this->jDoc->addScriptDeclaration($script);
+$this->wa->addInlineScript($script);
 
 $this->btmscript[] = 'Meedya._ae("newalbdlg", "shown.bs.modal", () => Meedya._id("nualbnam").focus() );';
 $this->btmscript[] = 'Meedya._ae("quotaBar", "mdya.totp", (evt) => Meedya.itmUpldRslt(evt.detail));';

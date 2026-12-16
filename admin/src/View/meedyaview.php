@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 defined('_JEXEC') or die;
 
@@ -29,8 +29,6 @@ class MeedyaView extends HtmlView
 	 */
 	public function display ($tpl = null): void
 	{
-		HTMLHelper::stylesheet('administrator/components/com_meedya/static/meedya.css', ['version' => 'auto']);
-
 		$this->items			= $this->get('Items');
 		$this->pagination		= $this->get('Pagination');	//echo'@@@@'.($this->pagination?'YES':'NO').'@@@@';	//echo'<xmp>';var_dump($this->pagination);echo'</xmp>';
 		$this->state			= $this->get('State');	//var_dump($this->state);

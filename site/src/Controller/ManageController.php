@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 namespace RJCreations\Component\Meedya\Site\Controller;
 
@@ -87,7 +87,7 @@ class ManageController extends BaseController
 		$view->display();
 	}
 
-
+/*
 	// display a screen/form for editing gallery configuration
 	public function doConfig (): void
 	{
@@ -102,22 +102,7 @@ class ManageController extends BaseController
 		$view->album = null;
 		$view->display();
 	}
-
-
-	public function imgEdit (): void
-	{
-		if ($this->nope()) return;
-		$view = $this->getView('manage','html');
-		$view->setLayout('imgedit');
-		$m = $this->getModel('manage');
-		$view->setModel($m, true);
-		$itms = explode('|',$this->input->get('items','','string'));
-		if (!$itms[0]) $itms = $this->input->get('after','','string');
-		$view->iids = $m->getImages($itms);
-		$view->referer = $this->input->server->getRaw('HTTP_REFERER');
-		$view->display();
-	}
-
+*/
 
 	public function iedSave (): void
 	{

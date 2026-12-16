@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 /** @var \RJCreations\Component\Meedya\Site\View\Album\HtmlView $this */
 defined('_JEXEC') or die;
@@ -24,18 +24,11 @@ if (file_exists(JPATH_SITE.'/components/com_meedya/lpf.php')) include JPATH_SITE
 define('MYG_FB4', 1);
 $ttscript = 'Meedya.albumID = '.$this->aid.';';
 
-//HTMLHelper::_('jquery.framework');
-//MeedyaHelper::addStyle('album');
 $styles = 'a';
-//MeedyaHelper::addScript(['common','meedya','rating','echo']);
 $scripts = 'mre';
 if (defined('MYG_FB4')) {
-//	$styles .= 'F';
-	$this->jDoc->addStyleSheet("https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css");
-//	MeedyaHelper::addStyle('fancybox', 'vendor/fancybox/4.0.27/');
-//	$scripts .= 'F';
-	$this->jDoc->addScript("https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js");
-//	MeedyaHelper::addScript('fancybox.umd', 'vendor/fancybox/4.0.27/');
+	$styles .= 'F';
+	$scripts .= 'F';
 	$ttscript .= '
 	Fancybox.defaults.infinite = 0;
 	Fancybox.defaults.showClass = false;
@@ -45,11 +38,10 @@ if (defined('MYG_FB4')) {
 	Fancybox.Plugins.Toolbar.defaults.display = [{ id: "counter", position: "left" },"zoom","slideshow","fullscreen","download","close"];
 //	Carousel.defaults.friction = 0.75;';
 } else {
-	$styles .= 'f';		//MeedyaHelper::addStyle('fancybox3','vendor/fancybox/');
-	$scripts .= 'f';		//MeedyaHelper::addScript('fancybox3', 'vendor/fancybox/');
+	$styles .= 'f';
+	$scripts .= 'f';
 }
 MeedyaHelper::oneStyle($styles);
-//HTMLHelper::_('behavior.core');		// must force 'core' to load before 'meedya' on joomla 3.x
 MeedyaHelper::oneScript($scripts);
 
 $jslang = [
@@ -57,7 +49,7 @@ $jslang = [
 		'ru_sure' => Text::_('COM_USERNOTES_RU_SURE'),
 		'rate_item' => Text::_('COM_MEEDYA_RATE_ITEM')
 	];
-$this->jDoc->addScriptDeclaration('Meedya.L = '.json_encode($jslang).';
+$this->wa->addInlineScript('Meedya.L = '.json_encode($jslang).';
 ');
 
 //HTMLHelper::_('bootstrap.tooltip', '.hasTip', ['fixed'=>true]);
@@ -97,7 +89,7 @@ $ttscript .= '
 	Meedya.items = '.json_encode($filelist).';
 	';
 
-$this->jDoc->addScriptDeclaration($ttscript);
+$this->wa->addInlineScript($ttscript);
 
 ///<form>
 ///<div class="display-limit">
@@ -233,7 +225,7 @@ $frameOK = (int)$this->params->get('picframe', 0);
 	<div class="crumbs">
 	<?php
 		foreach ($this->pathWay as $crm) {
-			echo '<span class="crumb"><a href="'.$crm->link.'">'.$crm->name.'</a></span> &gt; ';
+			echo '<span class="crumb"><a href="'.$crm->link.'">'.$crm->name.'</a></span> &rsaquo; ';
 		}
 		echo '<span class="albttl">'.$this->title.'</span>';
 	?>
@@ -254,7 +246,9 @@ $frameOK = (int)$this->params->get('picframe', 0);
 	}
 	?>
 	</div>
-	<div id="albdesc"><?php echo $this->desc; ?></div>
+	<?php
+		if (!empty(trim($this->desc))) echo '<div id="albdesc">'.$this->desc.'</div>';
+	?>
 	<div id="area">
 	<?php if ($this->state->get('list.start'.$this->state->get('album.id')) == 0): ?>
 	<?php foreach ($this->albums as $alb): ?>

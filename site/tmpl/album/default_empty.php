@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.5.8
+* @since		1.6.1
 */
 /** @var \RJCreations\Component\Meedya\Site\View\Album\HtmlView $this */
 defined('_JEXEC') or die;
@@ -25,7 +25,9 @@ MeedyaHelper::oneStyle('a');
 		echo '<span class="albttl">'.$this->title.'</span>';
 	?>
 	</div>
-	<div id="albdesc"><?php echo $this->desc; ?></div>
+	<?php
+		if (!empty(trim($this->desc))) echo '<div id="albdesc">'.$this->desc.'</div>';
+	?>
 	<div id="area">
 	<?php
 		$msg = $this->isSearch ? 'COM_MEEDYA_EMPTY_RESULTS' : 'COM_MEEDYA_NO_ITEMS';

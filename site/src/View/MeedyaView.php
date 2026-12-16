@@ -3,7 +3,7 @@
 * @package		com_meedya
 * @copyright	Copyright (C) 2023-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		1.6.0
+* @since		1.6.1
 */
 namespace RJCreations\Component\Meedya\Site\View;
 
@@ -31,6 +31,7 @@ class MeedyaView extends BaseHtmlView
 	// some common properites for all views
 	public $itemId;
 	protected $app;
+	protected $wa;
 	protected $state;
 	protected $items;
 	protected $user;
@@ -50,6 +51,7 @@ class MeedyaView extends BaseHtmlView
 		if (RJC_DBUG) MeedyaHelper::log('MeedyaView');
 		parent::__construct($config);
 		$this->app = Factory::getApplication();
+		$this->wa = $this->app->getDocument()->getWebAssetManager();
 		$this->user = $this->app->getIdentity();
 		$this->uid = $this->user->get('id');
 		$this->params = $this->app->getParams();
@@ -72,9 +74,6 @@ class MeedyaView extends BaseHtmlView
 	{
 		if (RJC_DBUG) { MeedyaHelper::log('MeedyaView - display'); }
 		$this->pagination = $this->getModel()->getPagination();
-
-		// add javascript to fetch images only when scrolled into view
-//		MeedyaHelper::addScript('echo');
 
 		parent::display($tpl);
 		if ($this->btmscript) echo "<script id=\"btms\" type=\"text/javascript\">\n".implode("\n", $this->btmscript)."\n</script>";
