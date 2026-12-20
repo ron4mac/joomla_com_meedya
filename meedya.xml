@@ -41,7 +41,6 @@
 			<folder>services</folder>
 			<folder>sql</folder>
 			<folder>src</folder>
-			<folder>static</folder>
 			<folder>tmpl</folder>
 		</files>
 	</administration>
